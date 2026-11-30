@@ -93,6 +93,5 @@ export async function enhanceClients(doc = document, fetcher = fetch) {
 }
 
 if (typeof document !== 'undefined') {
-  void enhanceRepository();
-  void enhanceClients();
+  await Promise.all([enhanceRepository(), enhanceClients()]);
 }
