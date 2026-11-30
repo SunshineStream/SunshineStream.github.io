@@ -4,15 +4,15 @@
   <p>The Sunshine product page at <a href="https://sunshine.lizardbyte.dev/">sunshine.lizardbyte.dev</a>.</p>
 </div>
 
-GitHub Pages publishes `master` from the repository root. This is a static HTML, CSS, and JavaScript site with no
-build step or runtime dependencies. Keep `.nojekyll` and `CNAME` at the repository root.
+The Jackal workflow builds the site with Jekyll and deploys `master` using GitHub Pages. Keep `CNAME` at the repository root.
 
 ## Development
 
-Serve the repository with a local static web server, for example `python -m http.server 8000`, then visit
-`http://localhost:8000/`. Run the regression checks with `npm test` (Node.js 24 or newer).
-When updating the stylesheet or main script, refresh its `?v=` value in `index.html` using the first 12 characters
-of the file's SHA-256 hash so browsers receive the updated asset immediately after deployment.
+Install Ruby 4.0 and run `bundle install` from the repository root. Run `bundle exec jekyll serve` and open
+<http://localhost:4000/>. On pull requests, the Jackal workflow posts a Docker command that serves the exact rendered
+CI artifact, with no Ruby setup required for review.
+
+Run the regression checks with `npm test` (Node.js 24 or newer).
 
 The core downloads, documentation links, and featured Moonlight clients work without JavaScript. Optional enhancements
 load the current Sunshine repository owner using GitHub repository ID `438803890`, display its latest stable release,

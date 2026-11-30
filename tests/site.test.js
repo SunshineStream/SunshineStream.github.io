@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import vm from 'node:vm';
-import { httpsUrl, loadRepository, clientLinks, enhanceRepository, enhanceClients, setupTheme } from '../assets/site.js';
+import { httpsUrl, loadRepository, clientLinks, enhanceRepository, enhanceClients } from '../assets/site.js';
 
 const ok = body => ({ ok: true, json: async () => body });
 
@@ -82,89 +81,26 @@ test('network outages preserve static repository and client fallback links', asy
 
 test('page anchors and local assets resolve and essential actions are static links', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  const icons = await readFile(new URL('../_includes/sunshine-icons.html', import.meta.url), 'utf8');
+  const ids = new Set([...(html + icons).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), `Missing ${match[1]}`);
   for (const match of html.matchAll(/(?:href|src)="\.\/([^"#]+)"/g)) {
     await access(fileURLToPath(new URL('../' + match[1], import.meta.url)));
   }
-  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.match(html, /^layout: landing$/m);
   assert.match(html, /href="https:\/\/github.com\/SunshineStream\/Sunshine\/releases\/latest"/);
   assert.match(html, /https:\/\/docs.lizardbyte.dev\/projects\/sunshine\/latest\//);
-  assert.match(html, /aria-controls="navigation"/);
-});
-
-function themeFixture(dark = false, preference) {
-  const button = new EventTarget();
-  const attributes = {};
-  button.setAttribute = (name, value) => { attributes[name] = value; };
-  button.hidden = true;
-  const media = new EventTarget();
-  media.matches = dark;
-  const dataset = preference ? { theme: preference } : {};
-  const screenshot = {};
-  const source = { setAttribute: (name, value) => { screenshot[name] = value; } };
-  const doc = {
-    documentElement: { dataset },
-    querySelector: selector => selector === '.theme-toggle' ? button : null,
-    getElementById: id => id === 'sunshine-screenshot-dark' ? source : null
-  };
-  return { button, attributes, media, doc, dataset, screenshot };
-}
-
-test('the theme follows device changes until a manual choice overrides them and persists', () => {
-  const fixture = themeFixture();
-  const writes = [];
-  setupTheme(fixture.doc, { setItem: (...args) => writes.push(args) }, fixture.media);
-  assert.equal(fixture.button.hidden, false);
-  assert.equal(fixture.attributes['aria-label'], 'Switch to dark mode');
-  assert.equal(fixture.screenshot.media, 'not all');
-  fixture.media.matches = true;
-  fixture.media.dispatchEvent(new Event('change'));
-  assert.equal(fixture.attributes['aria-label'], 'Switch to light mode');
-  assert.equal(fixture.screenshot.media, 'all');
-  assert.equal(fixture.dataset.theme, undefined);
-  fixture.button.dispatchEvent(new Event('click'));
-  assert.equal(fixture.dataset.theme, 'light');
-  assert.deepEqual(writes, [['sunshine-theme', 'light']]);
-  fixture.media.dispatchEvent(new Event('change'));
-  assert.equal(fixture.attributes['aria-label'], 'Switch to dark mode');
-  assert.equal(fixture.screenshot.media, 'not all');
-});
-
-test('manual theme changes work when browser storage is blocked', () => {
-  const fixture = themeFixture(false, 'dark');
-  setupTheme(fixture.doc, { setItem() { throw new Error('Storage blocked'); } }, fixture.media);
-  assert.equal(fixture.attributes['aria-label'], 'Switch to light mode');
-  assert.equal(fixture.screenshot.media, 'all');
-  fixture.button.dispatchEvent(new Event('click'));
-  assert.equal(fixture.dataset.theme, 'light');
-  assert.equal(fixture.screenshot.media, 'not all');
-  fixture.button.dispatchEvent(new Event('click'));
-  assert.equal(fixture.dataset.theme, 'dark');
-  assert.equal(fixture.screenshot.media, 'all');
+  assert.match(html, /^  navigation: menu$/m);
 });
 
 test('the current interface has both theme captures and a system-theme fallback without JavaScript', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const picture = html.match(/<picture>([\s\S]*?)<\/picture>/)[1];
-  assert.match(picture, /srcset="\.\/assets\/sunshine-web-ui-dark.jpg" media="\(prefers-color-scheme: dark\)"/);
-  assert.match(picture, /<img src="\.\/assets\/sunshine-web-ui-light.jpg" width="1264" height="802"/);
+  assert.match(picture, /data-jackal-dark-image srcset="[^"]*sunshine-web-ui-dark\.jpg[^"]*" media="\(prefers-color-scheme: dark\)"/);
+  assert.match(picture, /<img src="[^"]*sunshine-web-ui-light\.jpg[^"]*" width="1264" height="802"/);
   for (const theme of ['light', 'dark']) {
     await access(new URL(`../assets/sunshine-web-ui-${theme}.jpg`, import.meta.url));
   }
-});
-
-test('the early theme bootstrap restores only valid saved choices and tolerates blocked storage', async () => {
-  const source = await readFile(new URL('../assets/theme-init.js', import.meta.url), 'utf8');
-  for (const value of ['dark', 'light', 'unexpected', null]) {
-    const sandbox = { localStorage: { getItem: () => value }, document: { documentElement: { dataset: {} } } };
-    vm.runInNewContext(source, sandbox);
-    assert.equal(sandbox.document.documentElement.dataset.theme,
-      ['light', 'dark'].includes(value) ? value : undefined);
-  }
-  const blocked = { localStorage: { getItem() { throw new Error('Storage blocked'); } },
-    document: { documentElement: { dataset: {} } } };
-  assert.doesNotThrow(() => vm.runInNewContext(source, blocked));
 });
 
 test('DMGs are the primary macOS action, FreeBSD has a download, and funding links are visible', async () => {
@@ -177,7 +113,7 @@ test('DMGs are the primary macOS action, FreeBSD has a download, and funding lin
   const alternatives = html.match(/<div class="package-links">([\s\S]*?)<\/div>/)[1];
   assert.match(alternatives, /href="https:\/\/github.com\/LizardByte\/homebrew-homebrew">Homebrew/);
   assert.ok(cards.some(card => card.includes('<h3>FreeBSD</h3>') && card.includes('Get FreeBSD packages')));
-  assert.match(html, /href="#donate">Donate/);
+  assert.match(html, /label: "Donate"\s+url: "#donate"/);
   const support = html.match(/<section class="donate wrap"[\s\S]*?<\/section>/)[0];
   assert.match(support, /Buying a libvirtualhid license is the best way to support Sunshine/);
   assert.match(support, /unlocks full controller support on Windows and macOS/);
@@ -187,5 +123,4 @@ test('DMGs are the primary macOS action, FreeBSD has a download, and funding lin
   assert.match(html, /href="https:\/\/github.com\/sponsors\/LizardByte"/);
   assert.match(html, /href="https:\/\/paypal.me\/ReenigneArcher"/);
   assert.match(html, /href="https:\/\/www.patreon.com\/LizardByte"/);
-  assert.ok(html.indexOf('theme-init.js') < html.indexOf('style.css'));
 });
