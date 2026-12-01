@@ -92,65 +92,6 @@ export async function enhanceClients(doc = document, fetcher = fetch) {
   }
 }
 
-export function setupMenu(doc = document) {
-  const button = doc.querySelector('.menu-toggle');
-  const nav = doc.getElementById('navigation');
-  if (!button || !nav) return;
-  function close() {
-    nav.classList.remove('is-open');
-    button.setAttribute('aria-expanded', 'false');
-  }
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    nav.classList.toggle('is-open', open);
-    button.setAttribute('aria-expanded', String(open));
-  });
-  nav.addEventListener('click', event => { if (event.target.closest('a')) close(); });
-  doc.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      close();
-      button.focus();
-    }
-  });
-}
-
-/** Follow the device theme until the visitor chooses and saves a light or dark mode. */
-export function setupTheme(doc = document, storage, media = globalThis.matchMedia?.('(prefers-color-scheme: dark)')) {
-  const button = doc.querySelector('.theme-toggle');
-  if (!button) return;
-  if (!storage) {
-    try { storage = globalThis.localStorage; } catch { /* Storage can be blocked. */ }
-  }
-  const root = doc.documentElement;
-  function effectiveTheme() {
-    if (['light', 'dark'].includes(root.dataset.theme)) return root.dataset.theme;
-    return media?.matches ? 'dark' : 'light';
-  }
-  function sync() {
-    const dark = effectiveTheme() === 'dark';
-    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-    button.setAttribute('aria-label', label);
-    button.setAttribute('title', label);
-    doc.getElementById('theme-icon')?.setAttribute('href', dark ? '#sun' : '#moon');
-    doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#181817' : '#f7f6f0');
-    doc.getElementById('sunshine-screenshot-dark')?.setAttribute('media', dark ? 'all' : 'not all');
-  }
-  button.addEventListener('click', () => {
-    const theme = effectiveTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = theme;
-    try { storage?.setItem('sunshine-theme', theme); } catch { /* Keep the current-page preference. */ }
-    sync();
-  });
-  media?.addEventListener('change', sync);
-  button.hidden = false;
-  sync();
-}
-
 if (typeof document !== 'undefined') {
-  setupTheme();
-  setupMenu();
-  const year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
-  void enhanceRepository();
-  void enhanceClients();
+  await Promise.all([enhanceRepository(), enhanceClients()]);
 }
