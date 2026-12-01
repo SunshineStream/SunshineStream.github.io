@@ -8,8 +8,9 @@ The Jackal workflow builds the site with Jekyll and deploys `master` using GitHu
 
 ## Development
 
-Install Ruby 4.0 and run `bundle install` from the repository root. Run `bundle exec jekyll serve` and open
-<http://localhost:4000/>. On pull requests, the Jackal workflow posts a Docker command that serves the exact rendered
+Use the [Jackal build instructions](https://github.com/LizardByte/jackal/blob/master/docs/build-and-preview.md)
+to build from source with the shared bundle.
+On pull requests, the Jackal workflow posts a Docker command that serves the exact rendered
 CI artifact, with no Ruby setup required for review.
 
 Run the regression checks with `npm test` (Node.js 24 or newer).
