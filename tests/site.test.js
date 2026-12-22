@@ -95,6 +95,9 @@ test('page anchors and local assets resolve and essential actions are static lin
   assert.match(config, /logo: \/assets\/sunshine.svg/);
   for (const [, id] of config.matchAll(/url: "\/#([^"]+)"/g)) assert.ok(ids.has(id), 'Missing ' + id);
   assert.match(html, /src: \/assets\/site.js\s+type: module/);
+  const android = html.match(/<a class="client-card" href="https:\/\/play\.google\.com[^"]+">[\s\S]*?<\/a>/)[0];
+  assert.ok(android.includes("jackal/platform-icon.html name='android'"));
+  assert.match(android, /<h3>Android<\/h3>/);
   for (const platform of ['windows', 'linux', 'apple', 'freebsd']) {
     const icon = `jackal/platform-icon.html name='${platform}'`;
     assert.ok(html.includes(icon + ' %}'));
