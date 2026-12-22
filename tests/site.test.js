@@ -91,6 +91,11 @@ test('page anchors and local assets resolve and essential actions are static lin
   assert.match(html, /href="https:\/\/github.com\/SunshineStream\/Sunshine\/releases\/latest"/);
   assert.match(html, /https:\/\/docs.lizardbyte.dev\/projects\/sunshine\/latest\//);
   assert.match(html, /^  nav:$/m);
+  for (const platform of ['windows', 'linux', 'apple', 'freebsd']) {
+    const icon = `jackal/platform-icon.html name='${platform}'`;
+    assert.ok(html.includes(icon + ' %}'));
+    assert.ok(html.includes(icon + " class='platform-icon' %}"));
+  }
 });
 
 test('the current interface has both theme captures and a system-theme fallback without JavaScript', async () => {

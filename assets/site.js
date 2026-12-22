@@ -77,11 +77,12 @@ export async function enhanceClients(doc = document, fetcher = fetch) {
     for (const client of clients) {
       const item = doc.createElement('li');
       const link = doc.createElement('a');
+      link.className = 'jackal-action';
       link.href = client.url;
       link.textContent = client.name;
       const badge = doc.createElement('span');
       badge.className = 'community';
-      badge.textContent = client.official ? 'Moonlight ↗' : 'Community ↗';
+      badge.textContent = client.official ? 'Moonlight' : 'Community';
       link.append(badge);
       item.append(link);
       fragment.append(item);
