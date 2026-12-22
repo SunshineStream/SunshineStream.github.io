@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { httpsUrl, loadRepository, clientLinks, enhanceRepository, enhanceClients } from '../assets/site.js';
 
+const config = await readFile(new URL('../_config.yml', import.meta.url), 'utf8');
 const ok = body => ({ ok: true, json: async () => body });
 
 test('repository ownership follows the stable ID after a transfer', async () => {
@@ -89,8 +90,11 @@ test('page anchors and local assets resolve and essential actions are static lin
   }
   assert.match(html, /^layout: landing$/m);
   assert.match(html, /href="https:\/\/github.com\/SunshineStream\/Sunshine\/releases\/latest"/);
-  assert.match(html, /https:\/\/docs.lizardbyte.dev\/projects\/sunshine\/latest\//);
-  assert.match(html, /^  nav:$/m);
+  assert.match(config, /https:\/\/docs.lizardbyte.dev\/projects\/sunshine\/latest\//);
+  assert.match(config, /^    nav:$/m);
+  assert.match(config, /logo: \/assets\/sunshine.svg/);
+  for (const [, id] of config.matchAll(/url: "\/#([^"]+)"/g)) assert.ok(ids.has(id), 'Missing ' + id);
+  assert.match(html, /src: \/assets\/site.js\s+type: module/);
   for (const platform of ['windows', 'linux', 'apple', 'freebsd']) {
     const icon = `jackal/platform-icon.html name='${platform}'`;
     assert.ok(html.includes(icon + ' %}'));
@@ -118,7 +122,7 @@ test('DMGs are the primary macOS action, FreeBSD has a download, and funding lin
   const alternatives = html.match(/<div class="package-links">([\s\S]*?)<\/div>/)[1];
   assert.match(alternatives, /href="https:\/\/github.com\/LizardByte\/homebrew-homebrew">Homebrew/);
   assert.ok(cards.some(card => card.includes('<h3>FreeBSD</h3>') && card.includes('Get FreeBSD packages')));
-  assert.match(html, /label: "Donate"\s+url: "#donate"/);
+  assert.match(config, /label: "Donate"\s+url: "\/#donate"/);
   const support = html.match(/<section class="donate wrap"[\s\S]*?<\/section>/)[0];
   assert.match(support, /Buying a libvirtualhid license is the best way to support Sunshine/);
   assert.match(support, /unlocks full controller support on Windows and macOS/);

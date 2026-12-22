@@ -6,61 +6,22 @@ description: >-
   game streaming host with AMD, Intel, and NVIDIA hardware encoding.
 permalink: /
 share_image: /assets/social.jpg
-footer_extra:
-  - sunshine-scripts.html
-product:
-  social: []
-  name: Sunshine
-  brand_styles: /assets/sunshine-brand.css
-  icons: sunshine-icons.html
-  container: wide
-  typography: editorial
-  url: /
-  logo: /assets/sunshine.svg
-  icon: /assets/sunshine.svg
-  wordmark: sunshine
-  wordmark_suffix: "."
-  nav:
-    - label: "Why Sunshine"
-      url: "#why"
-    - label: "How it works"
-      url: "#how-it-works"
-    - label: "Clients"
-      url: "#clients"
-    - label: "Donate"
-      url: "#donate"
-    - label: "Docs"
-      url: "https://docs.lizardbyte.dev/projects/sunshine/latest/"
-  action:
-    label: "Get Sunshine"
-    url: "#download"
-  footer:
-    style: inline
-    tagline: A little Sunshine. A lot of possibilities.
+scripts:
+  - src: /assets/site.js
+    type: module
+sections:
+  - type: faq
+    variant: split
+    eyebrow: A FEW GOOD QUESTIONS
+    title: |-
+      Before you
+      press play.
+    description: Need a hand?
     action:
-      label: "View on GitHub"
-      url: "https://github.com/SunshineStream/Sunshine"
-      repository_path: ""
-    links:
-      - label: "Explore projects"
-        url: "/"
-        scope: umbrella
-      - label: "Get support"
-        url: "/support/"
-        scope: umbrella
-      - label: "Donate"
-        url: "#donate"
-      - label: "Privacy"
-        url: "/privacy/"
-        scope: umbrella
-      - label: "Terms"
-        url: "/terms/"
-        scope: umbrella
-      - label: "Website source"
-        url: "https://github.com/SunshineStream/SunshineStream.github.io"
-      - label: "AGPL-3.0"
-        url: "https://github.com/SunshineStream/SunshineStream.github.io/blob/master/LICENSE"
-        rel: license
+      label: Visit the support center
+      url: /support/
+      scope: umbrella
+    data: questions
 hero:
   layout: devices
   eyebrow: YOUR HARDWARE. YOUR RULES.
@@ -129,9 +90,3 @@ hero:
   <p class="download-note">Hardware and operating-system requirements vary. <a href="https://docs.lizardbyte.dev/projects/sunshine/latest/">Check the documentation</a> before installing.</p>
 </div></section>
 <section class="donate wrap" id="donate" aria-labelledby="donate-title"><div><p class="eyebrow">SUPPORT THE PROJECT</p><h2 id="donate-title">Keep Sunshine independent.</h2><p>Sunshine is free and open source. Buying a libvirtualhid license is the best way to support Sunshine and its ongoing development through LizardByte. It unlocks full controller support on Windows and macOS. Donations are welcome, too.</p></div><div class="donation-options"><svg aria-hidden="true" class="icon donation-heart"><use href="#heart"/></svg><a class="button primary" href="https://buy.polar.sh/polar_cl_zj6Io5NVukXfZSl97ULtFvImfI5L1jbL2cSnc0Y72Pt">Buy a libvirtualhid license</a><a class="button donation-secondary" href="https://github.com/sponsors/LizardByte">GitHub Sponsors</a><a class="button donation-secondary" href="https://paypal.me/ReenigneArcher">Donate with PayPal</a><a class="button donation-secondary" href="https://www.patreon.com/LizardByte">Support on Patreon</a></div></section>
-<section class="questions wrap section-space" aria-labelledby="questions-title"><div><p class="eyebrow">A FEW GOOD QUESTIONS</p><h2 id="questions-title">Before you<br> press play.</h2><p>Need a hand?<br><a class="text-link" href="{% include jackal/url.html url='/support/' scope='umbrella' %}">Visit the support center</a></p></div><div class="faq-list">
-  <details><summary>What’s the difference between Sunshine and Moonlight?<span aria-hidden="true">+</span></summary><p>Sunshine is the host: it runs on the PC with your games and applications. Moonlight is the client: it runs on the device you stream to. You use both, pairing the client with your Sunshine host.</p></details>
-  <details><summary>Do I need an NVIDIA graphics card?<span aria-hidden="true">+</span></summary><p>No. Sunshine supports hardware encoding with AMD, Intel, and NVIDIA GPUs, as well as software encoding. Support depends on your hardware and host operating system; consult the documentation for the details.</p></details>
-  <details><summary>Is this a cloud gaming subscription?<span aria-hidden="true">+</span></summary><p>No. Sunshine is free, open-source software that runs on your own hardware. You provide the host computer and the games or applications you want to stream.</p></details>
-  <details><summary>Can I stream outside my home network?<span aria-hidden="true">+</span></summary><p>Start by pairing your devices on the same network. Streaming over the internet needs additional network configuration. Follow the official documentation to configure your setup.</p></details>
-</div></section>

@@ -1,0 +1,9 @@
+---
+- question: "What’s the difference between Sunshine and Moonlight?"
+  answer: "Sunshine is the host: it runs on the PC with your games and applications. Moonlight is the client: it runs on the device you stream to. You use both, pairing the client with your Sunshine host."
+- question: "Do I need an NVIDIA graphics card?"
+  answer: "No. Sunshine supports hardware encoding with AMD, Intel, and NVIDIA GPUs, as well as software encoding. Support depends on your hardware and host operating system; consult the documentation for the details."
+- question: "Is this a cloud gaming subscription?"
+  answer: "No. Sunshine is free, open-source software that runs on your own hardware. You provide the host computer and the games or applications you want to stream."
+- question: "Can I stream outside my home network?"
+  answer: "Start by pairing your devices on the same network. Streaming over the internet needs additional network configuration. Follow the official documentation to configure your setup."

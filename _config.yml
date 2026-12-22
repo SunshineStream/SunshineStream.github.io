@@ -5,6 +5,59 @@ theme: jekyll-theme-jackal
 
 jackal:
   copyright: LizardByte
+  product:
+    social: []
+    name: Sunshine
+    brand_styles: /assets/sunshine-brand.css
+    icons: sunshine-icons.html
+    container: wide
+    typography: editorial
+    url: /
+    logo: /assets/sunshine.svg
+    icon: /assets/sunshine.svg
+    wordmark: sunshine
+    wordmark_suffix: "."
+    nav:
+      - label: "Why Sunshine"
+        url: "/#why"
+      - label: "How it works"
+        url: "/#how-it-works"
+      - label: "Clients"
+        url: "/#clients"
+      - label: "Donate"
+        url: "/#donate"
+      - label: "Docs"
+        url: "https://docs.lizardbyte.dev/projects/sunshine/latest/"
+    action:
+      label: "Get Sunshine"
+      url: "/#download"
+    footer:
+      style: inline
+      tagline: A little Sunshine. A lot of possibilities.
+      action:
+        label: "View on GitHub"
+        url: "https://github.com/SunshineStream/Sunshine"
+        repository_path: ""
+      links:
+        - label: "Explore projects"
+          url: "/"
+          scope: umbrella
+        - label: "Get support"
+          url: "/support/"
+          scope: umbrella
+        - label: "Donate"
+          url: "/#donate"
+        - label: "Privacy"
+          url: "/privacy/"
+          scope: umbrella
+        - label: "Terms"
+          url: "/terms/"
+          scope: umbrella
+        - label: "Website source"
+          url: "https://github.com/SunshineStream/SunshineStream.github.io"
+        - label: "AGPL-3.0"
+          url: "https://github.com/SunshineStream/SunshineStream.github.io/blob/master/LICENSE"
+          rel: license
   umbrella:
     name: LizardByte
     url: https://app.lizardbyte.dev/
