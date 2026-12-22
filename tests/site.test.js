@@ -90,7 +90,7 @@ test('page anchors and local assets resolve and essential actions are static lin
   assert.match(html, /^layout: landing$/m);
   assert.match(html, /href="https:\/\/github.com\/SunshineStream\/Sunshine\/releases\/latest"/);
   assert.match(html, /https:\/\/docs.lizardbyte.dev\/projects\/sunshine\/latest\//);
-  assert.match(html, /^  navigation: menu$/m);
+  assert.match(html, /^  nav:$/m);
 });
 
 test('the current interface has both theme captures and a system-theme fallback without JavaScript', async () => {
