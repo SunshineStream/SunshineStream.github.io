@@ -5,6 +5,25 @@ theme: jekyll-theme-jackal
 
 jackal:
   copyright: LizardByte
+  colors:
+    light:
+      background: "#f7f6f0"
+      text: "#292925"
+      muted: "#68685f"
+      accent: "#c7591f"
+      border: "#dcdad1"
+      muted-surface: "#eeeade"
+      surface: "#f8f7f1"
+      button-hover: "#4c4b43"
+    dark:
+      background: "#181817"
+      text: "#efede5"
+      muted: "#b9b7ad"
+      accent: "#ffb875"
+      border: "#41413b"
+      muted-surface: "#222220"
+      surface: "#292927"
+      button-hover: "#ded9ca"
   product:
     social: []
     name: Sunshine
