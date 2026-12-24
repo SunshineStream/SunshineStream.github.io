@@ -1,0 +1,92 @@
+---
+title: Sunshine
+url: https://sunshine.lizardbyte.dev
+theme: jekyll-theme-jackal
+
+jackal:
+  copyright: LizardByte
+  colors:
+    light:
+      background: "#f7f6f0"
+      text: "#292925"
+      muted: "#68685f"
+      accent: "#c7591f"
+      border: "#dcdad1"
+      muted-surface: "#eeeade"
+      surface: "#f8f7f1"
+      button-hover: "#4c4b43"
+    dark:
+      background: "#181817"
+      text: "#efede5"
+      muted: "#b9b7ad"
+      accent: "#ffb875"
+      border: "#41413b"
+      muted-surface: "#222220"
+      surface: "#292927"
+      button-hover: "#ded9ca"
+  product:
+    social: []
+    name: Sunshine
+    brand_styles: /assets/sunshine-brand.css
+    icons: sunshine-icons.html
+    container: wide
+    typography: editorial
+    url: /
+    logo: /assets/sunshine.svg
+    icon: /assets/sunshine.svg
+    wordmark: sunshine
+    wordmark_suffix: "."
+    nav:
+      - label: "Why Sunshine"
+        url: "/#why"
+      - label: "How it works"
+        url: "/#how-it-works"
+      - label: "Clients"
+        url: "/#clients"
+      - label: "Donate"
+        url: "/#donate"
+      - label: "Docs"
+        url: "https://docs.lizardbyte.dev/projects/sunshine/latest/"
+    action:
+      label: "Get Sunshine"
+      url: "/#download"
+    footer:
+      style: inline
+      tagline: A little Sunshine. A lot of possibilities.
+      action:
+        label: "View on GitHub"
+        url: "https://github.com/SunshineStream/Sunshine"
+        repository_path: ""
+      links:
+        - label: "Explore projects"
+          url: "/"
+          scope: umbrella
+        - label: "Get support"
+          url: "/support/"
+          scope: umbrella
+        - label: "Donate"
+          url: "/#donate"
+        - label: "Privacy"
+          url: "/privacy/"
+          scope: umbrella
+        - label: "Terms"
+          url: "/terms/"
+          scope: umbrella
+        - label: "Website source"
+          url: "https://github.com/SunshineStream/SunshineStream.github.io"
+        - label: "AGPL-3.0"
+          url: "https://github.com/SunshineStream/SunshineStream.github.io/blob/master/LICENSE"
+          rel: license
+  umbrella:
+    name: LizardByte
+    url: https://app.lizardbyte.dev/
+    logo: /assets/lizardbyte.svg
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - package.json
+  - package-lock.json
+  - tests

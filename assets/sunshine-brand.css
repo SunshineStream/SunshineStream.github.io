@@ -1,0 +1,11 @@
+:root {
+  --jackal-device-surface: light-dark(#eeece4, #262624);
+  --jackal-device-border: light-dark(#d9d6ca, #45453f);
+  --jackal-device-text: light-dark(#68685f, #bfbcb0);
+  --jackal-feature-accent: light-dark(#a34c1d, #ffb875);
+  --jackal-device-label: light-dark(#fbfaf5, #30302d);
+  --jackal-device-label-border: light-dark(#dcd8cd, #56564d);
+  --jackal-support-surface: light-dark(#f0e6d5, #29251f);
+  --jackal-dot: #ed9b27;
+  --jackal-dot-ring: #f8ead3;
+}

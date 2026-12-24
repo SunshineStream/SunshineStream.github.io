@@ -14,6 +14,8 @@
   The LizardByte logo was created by GitHub user [BenDev9](https://github.com/BenDev9).
 - `assets/landscape.svg` is an original vector illustration for this website.
   It is covered by this website's AGPL-3.0-only license.
+- Jackal's shared platform sprite contains this site's original Windows, Linux,
+  and Apple illustrations and a matching FreeBSD outline drawn for Jackal.
 - Manrope is bundled locally from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope).
   Its SIL Open Font License is included at `assets/fonts/OFL-Manrope.txt`.
 
